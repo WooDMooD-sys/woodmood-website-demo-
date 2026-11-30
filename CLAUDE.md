@@ -49,7 +49,7 @@ edits in one do not reach the other. The live site connectwoodmood.com is a diff
 1. Reads every file in `site/`, skipping draft files (names starting with `_`) and `js/notes.js` (the local notes tool).
 2. `removeDrafts()` on each page: removes HTML comments, the "Brouillon — non publié" ribbon, the notes
    script, the empty Blog menu, `.todo-media` placeholder boxes, and links to pages that don't exist in the demo
-   (`/faq`, `/temoignages`). It points `/mentions-legales` and `/politique-de-confidentialite` to the live site,
+   (`/temoignages`). It points `/mentions-legales` and `/politique-de-confidentialite` to the live site,
    points `/poele-a-bois-automatique` to `/#produit`, and turns the unfinished Atelier example into "Exemples à venir".
 3. `checkDrafts()` fails the build, listing page and excerpt, on draft signs (brouillon, à compléter, à fournir,
    à reprendre, `[… à …]`, todo/placeholder classes, comments, notes.js) and on internal links to missing pages.

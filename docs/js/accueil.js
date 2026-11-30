@@ -62,3 +62,43 @@
     playVideo();
   }
 })();
+
+/* Questions fréquentes : filtre par thème + recherche libre (sans accents, sans majuscules) */
+(function () {
+  var box = document.getElementById('faq');
+  if (!box) return;
+  var items = Array.prototype.slice.call(box.querySelectorAll('.faq-list details'));
+  var btns = box.querySelectorAll('.faq-filters button');
+  var input = box.querySelector('.faq-search');
+  var empty = box.querySelector('.faq-empty');
+  var cat = '';
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').replace(/-/g, ''); }
+  var texts = items.map(function (d) { return norm(d.textContent); });
+  function update() {
+    var words = norm(input.value).split(/\s+/).filter(function (w) { return w.length > 1; });
+    var shown = [];
+    items.forEach(function (d, i) {
+      var ok = (!cat || d.getAttribute('data-cat') === cat) &&
+        words.every(function (w) { return texts[i].indexOf(w) !== -1; });
+      d.hidden = !ok;
+      d.classList.remove('is-last');
+      if (ok) shown.push(d);
+    });
+    if (shown.length) shown[shown.length - 1].classList.add('is-last');
+    box.querySelector('.faq-list').hidden = !shown.length;
+    empty.hidden = shown.length > 0;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      cat = b.getAttribute('data-cat');
+      update();
+    });
+  });
+  input.addEventListener('input', function () {
+    if (input.value && cat) { cat = ''; btns.forEach(function (x) { x.classList.toggle('is-active', !x.getAttribute('data-cat')); }); }
+    update();
+  });
+  update();
+})();

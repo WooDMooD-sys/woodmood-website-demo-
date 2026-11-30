@@ -747,16 +747,3 @@ a.contact-tile:hover { background: rgba(255,160,50,0.07); border-color: var(--or
   .size-compare--inline .size-level { top: 5px; left: 5px; font-size: 10px; padding: 2px 7px; }
   .size-compare--inline .size-kw { font-size: 10px; }
 }
-
-.faq { max-width: 860px; margin: 0 auto; }
-.faq-group-title { margin: 44px 0 6px; font-size: 13px; font-weight: bold; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); }
-.faq-group-title:first-child { margin-top: 0; }
-.faq details { border-bottom: 1px solid rgba(0,0,0,0.1); }
-.faq summary { position: relative; padding: 18px 44px 18px 0; cursor: pointer; list-style: none; font-size: clamp(15px, 1.2vw, 17px); font-weight: bold; color: var(--black); }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: normal; color: var(--orange); }
-.faq details[open] summary::after { content: '−'; }
-.faq summary:hover { color: #b86a10; }
-.faq-answer { padding: 0 0 20px; font-size: 15px; line-height: 1.7; color: var(--muted-on-light); }
-.faq-answer p { margin: 0 0 10px; }
-.faq-answer a { color: #b86a10; font-weight: bold; }

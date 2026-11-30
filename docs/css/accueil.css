@@ -175,3 +175,26 @@
 }
 
 .feature-footnote { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted-on-light); font-style: italic; flex-shrink: 0; }
+
+
+.home-faq { padding: 10vh 6vw; background: #f6f5f3; scroll-margin-top: 70px; }
+.faq { max-width: 900px; margin: 0 auto; }
+.faq-tools { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: 26px; }
+.faq-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.faq-filters button { padding: 8px 18px; border: 1px solid var(--orange); border-radius: 999px; background: transparent; color: #b86a10; font: inherit; font-size: 12px; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.faq-filters button.is-active, .faq-filters button:hover { background: var(--orange); color: #111; }
+.faq-search { width: 100%; max-width: 560px; padding: 13px 20px; border: 1px solid rgba(0,0,0,0.18); border-radius: 999px; background: #fff; font: inherit; font-size: 15px; }
+.faq-search:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,160,50,0.2); }
+.faq-list { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 4px 26px; }
+.faq details { border-bottom: 1px solid rgba(0,0,0,0.1); }
+.faq details:last-of-type, .faq details.is-last { border-bottom: none; }
+.faq summary { position: relative; padding: 18px 44px 18px 0; cursor: pointer; list-style: none; font-size: clamp(15px, 1.2vw, 17px); font-weight: bold; color: var(--black); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: normal; color: var(--orange); }
+.faq details[open] summary::after { content: '−'; }
+.faq summary:hover { color: #b86a10; }
+.faq-answer { padding: 0 0 20px; font-size: 15px; line-height: 1.7; color: var(--muted-on-light); }
+.faq-answer p { margin: 0 0 10px; }
+.faq-answer a, .faq-empty a { color: #b86a10; font-weight: bold; }
+.faq-empty { margin: 18px 0 0; text-align: center; color: var(--muted-on-light); }
+@media (max-width: 768px) { .faq-list { padding: 4px 16px; } .faq-filters button { font-size: 11px; padding: 7px 13px; } }

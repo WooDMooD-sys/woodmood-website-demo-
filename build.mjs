@@ -72,7 +72,6 @@ function removeDrafts(rel, html) {
     // Blog menu: nothing in it yet
     .replace(/[ \t]*<div class="nav-item">\s*<span class="nav-link"[^>]*data-section="\/blog">Blog<\/span>\s*<div class="nav-sub">[\s\S]*?<\/div>\s*<\/div>\r?\n/, "")
     // links to pages that don't exist in the new site
-    .replace(/^[ \t]*<a href="\/faq">FAQ<\/a>\r?\n/gm, "")
     .replace(/^[ \t]*<a class="avis-discover" href="\/temoignages">[\s\S]*?<\/a>\r?\n/m, "")
     .replace(/href="\/poele-a-bois-automatique"/g, 'href="/#produit"')
     .replace(/href="\/(mentions-legales|politique-de-confidentialite)"/g, `href="${LIVE}/$1"`)
