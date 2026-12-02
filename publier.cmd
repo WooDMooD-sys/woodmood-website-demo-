@@ -1,9 +1,10 @@
 @echo off
-rem Double-clic : chiffre le site (site\) avec mot-de-passe.txt et le publie sur GitHub Pages.
+rem Double-clic : chiffre le nouveau site (Telechargements\woodmood-site\source) avec mot-de-passe.txt et le publie sur GitHub Pages.
+rem (L'ancienne version, site\, se construit avec : node build.mjs)
 chcp 65001 >nul
 cd /d "%~dp0"
 echo Chiffrement du site...
-node build.mjs || goto erreur
+node build-nouveau-site.mjs || goto erreur
 git add -A
 git commit -q -m "Mise a jour de la demo" || goto erreur
 echo Envoi sur GitHub...

@@ -3,7 +3,15 @@
 Démo du nouveau site, pour le prestataire et les clients :
 https://woodmood-sys.github.io/woodmood-website-demo-/
 
-## Au quotidien
+## Depuis le 02/12/2026 : nouveau site
+
+La démo en ligne est maintenant le **nouveau site** (pages `.dc.html`), modifié dans
+`Téléchargements\woodmood-site\source` et vu en local avec `voir-en-local.cmd` de ce dossier-là.
+`publier.cmd` (ici) le chiffre avec le même mot de passe (`build-nouveau-site.mjs`) et l'envoie sur GitHub.
+Les articles marqués « Brouillon à relire » et les fichiers dont le nom commence par `_` ne sont pas publiés.
+L'ancienne version (`site\`) reste sur cet ordinateur ; elle se construit encore avec `node build.mjs`.
+
+## Au quotidien (ancienne version, site\)
 
 1. **Modifier** les pages dans le dossier `site\` (sur l'ordinateur uniquement).
 2. **Voir le résultat** : double-cliquer `voir-en-local.cmd` (ouvre http://localhost:3002/). Laisser la fenêtre noire ouverte pendant la consultation.

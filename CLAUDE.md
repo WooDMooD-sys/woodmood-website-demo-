@@ -7,6 +7,19 @@ and by a client. Published on **GitHub Pages**, NOT Cloudflare: never deploy it 
 - Live: https://woodmood-sys.github.io/woodmood-website-demo-/ (Pages source: branch `main`, folder `/docs`)
 - The user speaks French and English; the site and the user-facing files are in French.
 
+## Since 2026-12-02: the demo shows the NEW site
+
+The published demo is now the new site (`.dc.html` pages + `support.js` runtime), source in
+`%USERPROFILE%\Downloads\woodmood-site\source` (outside this repo, never committed), built by
+`build-nouveau-site.mjs` (same password, salt, iterations and localStorage key as `build.mjs`).
+`publier.cmd` runs that build. Pages are encrypted like before; the shared parts that pages fetch at runtime
+(Header, Footer, Accordeon…, i.e. every file used in a `<dc-import>`) are encrypted as JSON
+(`{"wmEnc":1,iv,ct}`) and decrypted by a small fetch shim injected into each decrypted page. Pages with a
+"Brouillon à relire" banner and files starting with `_` are left out (links to them go to `Blog.dc.html`).
+`index.html` redirects to `Accueil.dc.html` (the runtime names the root component from the URL).
+The password screen must only replace itself after its own `load` event (otherwise the page is wiped).
+The old `site/` + `build.mjs` flow below still works but is no longer what is published.
+
 ## Layout
 
 | Path | What it is | On GitHub? |
